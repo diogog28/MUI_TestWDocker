@@ -1,0 +1,15 @@
+# docker-compose.yml
+version: "3.9"
+services:
+  react-app:
+    build: .
+    ports:
+      - "3000:3000"
+    volumes:
+      # Volume bind para Hot-Reloading (usando :delegated para macOS)
+      - .:/app:delegated
+      # Volume Anónimo para garantir que o node_modules do container é usado
+      - /app/node_modules
+    environment:
+      # Necessário para o Hot-Reloading funcionar corretamente com volumes
+      - CHOKIDAR_USEPOLLING=true
